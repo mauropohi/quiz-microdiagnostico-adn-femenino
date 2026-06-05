@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Microdiagnóstico · El Súper Poder del ADN Femenino · Lina Hernández</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --terracota: #E07850;
+      --terracota-dark: #B05A30;
+      --cream: #F8EDD9;
+      --cream-dark: #F0DEC8;
+      --brown: #2D1A0E;
+      --brown-mid: #6B4A35;
+      --brown-light: #A07050;
+    }
+
+    body {
+      font-family: 'Montserrat', sans-serif;
+      background-color: var(--cream-dark);
+      color: var(--brown);
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .quiz-wrapper { width: 100%; max-width: 680px; }
+
+    .screen { display: none; animation: fadeIn 0.5s ease; }
+    .screen.active { display: block; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: #fff;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 48px rgba(180,100,50,0.13);
+    }
+
+    /* HEADER */
+    .card-header {
+      background: linear-gradient(150deg, var(--cream) 0%, #F5D9B8 40%, #E8A07A 80%, var(--terracota) 100%);
+      padding: 48px 40px 36px;
+      text-align: center;
+    }
+
+    .lh-badge {
+      display: inline-flex; align-items: center; justify-content: center;
+      width: 64px; height: 64px; border-radius: 50%;
+      border: 1.5px solid rgba(255,255,255,0.6);
+      background: rgba(255,255,255,0.25);
+      margin-bottom: 16px;
+      font-family: 'Cormorant Garamond', serif;
+      font-style: italic; font-size: 13px; letter-spacing: 2px; color: var(--brown);
+    }
+
+    .card-header .eyebrow {
+      font-size: 10px; letter-spacing: 4px; text-transform: uppercase;
+      color: var(--terracota-dark); margin-bottom: 10px;
+    }
+
+    .card-header h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 36px; font-weight: 300; color: var(--brown);
+      line-height: 1.15; margin-bottom: 6px;
+    }
+
+    .card-header h1 em { font-style: italic; font-weight: 600; }
+
+    .card-header .subtitle {
+      font-size: 11px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--terracota-dark); margin-top: 8px;
+    }
+
+    .divider { width: 60px; height: 1.5px; background: rgba(45,26,14,0.2); margin: 16px auto 0; }
+
+    /* BODY */
+    .card-body { padding: 40px; }
+
+    .welcome-text {
+      font-size: 14px; color: var(--brown-mid);
+      line-height: 1.9; font-weight: 300; margin-bottom: 16px;
+    }
+
+    .welcome-text strong { color: var(--brown); font-weight: 600; }
+
+    .how-to {
+      background: var(--cream); border-radius: 12px;
+      padding: 20px 24px; margin: 24px 0 32px;
+    }
+
+    .how-to p { font-size: 13px; color: var(--brown-mid); line-height: 1.8; font-weight: 300; }
+
+    .scale { display: flex; align-items: center; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+    .scale-label { font-size: 11px; color: var(--brown-light); font-weight: 500; }
+    .scale-dots { display: flex; gap: 6px; }
+    .scale-dot {
+      width: 28px; height: 28px; border-radius: 50%; background: var(--terracota);
+      font-size: 11px; font-weight: 600; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    /* BUTTONS */
+    .btn {
+      display: inline-block; padding: 16px 36px; border-radius: 50px;
+      border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 600; letter-spacing: 1.5px;
+      text-transform: uppercase; transition: all 0.25s; text-decoration: none;
+    }
+
+    .btn-primary { background: var(--terracota); color: #fff; width: 100%; text-align: center; }
+    .btn-primary:hover { background: var(--terracota-dark); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(224,120,80,0.35); }
+    .btn-primary:disabled { background: #D4B8A8; cursor: not-allowed; transform: none; box-shadow: none; }
+
+    .btn-back {
+      background: transparent; color: var(--brown-light);
+      border: 1.5px solid var(--cream-dark);
+      flex: 0 0 auto; padding: 16px 20px;
+    }
+    .btn-back:hover { border-color: var(--brown-light); }
+
+    /* PROGRESS */
+    .progress-bar-wrap {
+      background: var(--cream-dark); height: 4px;
+      border-radius: 2px; margin-bottom: 32px; overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%; background: var(--terracota);
+      border-radius: 2px; transition: width 0.4s ease;
+    }
+    .progress-label {
+      font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+      color: var(--brown-light); margin-bottom: 8px;
+    }
+
+    /* QUESTION */
+    .question-area-tag {
+      font-size: 9px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--terracota); font-weight: 600; margin-bottom: 10px;
+    }
+
+    .question-text {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 22px; font-weight: 400; color: var(--brown);
+      line-height: 1.45; margin-bottom: 32px;
+    }
+
+    .scale-options { display: flex; gap: 10px; justify-content: center; margin-bottom: 12px; }
+
+    .scale-btn {
+      width: 52px; height: 52px; border-radius: 50%;
+      border: 2px solid var(--cream-dark);
+      background: var(--cream); color: var(--brown-mid);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 16px; font-weight: 600; cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .scale-btn:hover {
+      border-color: var(--terracota); color: var(--terracota);
+      transform: translateY(-3px); box-shadow: 0 6px 16px rgba(224,120,80,0.2);
+    }
+
+    .scale-btn.selected {
+      background: var(--terracota); border-color: var(--terracota);
+      color: #fff; transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(224,120,80,0.35);
+    }
+
+    .scale-hints { display: flex; justify-content: space-between; margin-bottom: 32px; }
+    .scale-hint { font-size: 10px; color: var(--brown-light); letter-spacing: 0.5px; }
+
+    .nav-btns { display: flex; gap: 12px; }
+    .nav-btns .btn { flex: 1; }
+
+    /* RESULTS */
+    .result-profile-badge { text-align: center; margin-bottom: 28px; }
+
+    .profile-circle {
+      width: 88px; height: 88px; border-radius: 50%;
+      background: linear-gradient(135deg, var(--terracota), var(--terracota-dark));
+      margin: 0 auto 16px;
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 32px; font-style: italic; color: #fff;
+      box-shadow: 0 8px 24px rgba(224,120,80,0.35);
+    }
+
+    .profile-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--terracota); margin-bottom: 6px; }
+    .profile-name { font-family: 'Cormorant Garamond', serif; font-size: 30px; font-weight: 400; color: var(--brown); font-style: italic; }
+    .result-score { font-size: 12px; color: var(--brown-light); margin-top: 4px; }
+
+    .result-description {
+      background: var(--cream); border-radius: 12px; padding: 24px;
+      margin-bottom: 24px; font-size: 14px; color: var(--brown-mid);
+      line-height: 1.9; font-weight: 300;
+    }
+
+    /* AREA BREAKDOWN */
+    .areas-section { margin-bottom: 28px; }
+
+    .areas-title {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--terracota); margin-bottom: 16px;
+    }
+
+    .area-row { margin-bottom: 14px; }
+
+    .area-row-top {
+      display: flex; justify-content: space-between;
+      align-items: center; margin-bottom: 6px;
+    }
+
+    .area-name { font-size: 12px; color: var(--brown-mid); font-weight: 500; }
+    .area-score-label { font-size: 11px; color: var(--brown-light); font-weight: 600; }
+
+    .area-bar-bg {
+      height: 6px; background: var(--cream-dark);
+      border-radius: 3px; overflow: hidden;
+    }
+
+    .area-bar-fill {
+      height: 100%; border-radius: 3px;
+      transition: width 0.8s ease;
+    }
+
+    .area-bar-fill.low { background: #D4B8A8; }
+    .area-bar-fill.mid { background: var(--terracota); opacity: 0.6; }
+    .area-bar-fill.high { background: var(--terracota); }
+
+    /* HIGHLIGHTS */
+    .highlights { display: flex; gap: 12px; margin-bottom: 28px; }
+
+    .highlight-card {
+      flex: 1; border-radius: 12px; padding: 16px;
+      text-align: center;
+    }
+
+    .highlight-card.strength { background: #FFF3EC; border: 1px solid rgba(224,120,80,0.2); }
+    .highlight-card.growth { background: var(--cream); border: 1px solid rgba(45,26,14,0.08); }
+
+    .highlight-icon { font-size: 20px; margin-bottom: 6px; }
+    .highlight-label { font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--brown-light); margin-bottom: 4px; }
+    .highlight-value { font-family: 'Cormorant Garamond', serif; font-size: 15px; color: var(--brown); font-style: italic; }
+
+    /* RECOMMENDATIONS */
+    .recommendations-title {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--terracota); margin-bottom: 16px;
+    }
+
+    .recommendation-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+    .rec-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--terracota); flex-shrink: 0; margin-top: 7px; }
+    .rec-text { font-size: 13px; color: var(--brown-mid); line-height: 1.7; font-weight: 300; }
+
+    /* PREPARATION */
+    .prep-section {
+      background: var(--cream); border-radius: 12px;
+      padding: 24px; margin: 24px 0;
+      border-left: 3px solid var(--terracota);
+    }
+
+    .prep-title {
+      font-size: 10px; letter-spacing: 3px; text-transform: uppercase;
+      color: var(--terracota); margin-bottom: 12px;
+    }
+
+    .prep-text { font-size: 13px; color: var(--brown-mid); line-height: 1.8; font-weight: 300; margin-bottom: 12px; }
+
+    .prep-item { display: flex; gap: 10px; margin-bottom: 10px; align-items: flex-start; }
+    .prep-num {
+      width: 20px; height: 20px; border-radius: 50%;
+      background: var(--terracota); color: #fff;
+      font-size: 10px; font-weight: 700;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; margin-top: 2px;
+    }
+    .prep-item-text { font-size: 13px; color: var(--brown-mid); line-height: 1.7; font-weight: 300; }
+
+    /* CTA */
+    .cta-section {
+      border-top: 1px solid var(--cream-dark);
+      padding-top: 28px; margin-top: 8px; text-align: center;
+    }
+
+    .cta-section p { font-size: 14px; color: var(--brown-mid); line-height: 1.8; margin-bottom: 20px; font-weight: 300; }
+
+    .btn-whatsapp {
+      background: #25D366; color: #fff;
+      display: flex; align-items: center; justify-content: center;
+      gap: 10px; width: 100%; padding: 18px;
+      border-radius: 50px; border: none; cursor: pointer;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px; font-weight: 700; letter-spacing: 1px;
+      text-transform: uppercase; text-decoration: none; transition: all 0.25s;
+    }
+
+    .btn-whatsapp:hover { background: #1ebe5d; transform: translateY(-2px); box-shadow: 0 8px 24px rgba(37,211,102,0.35); }
+    .wa-icon { width: 20px; height: 20px; fill: #fff; flex-shrink: 0; }
+
+    .restart-link {
+      display: block; text-align: center; margin-top: 16px;
+      font-size: 12px; color: var(--brown-light);
+      cursor: pointer; text-decoration: underline;
+    }
+    .restart-link:hover { color: var(--terracota); }
+
+    /* FOOTER */
+    .card-footer {
+      background: linear-gradient(150deg, var(--cream) 0%, #F0C4A0 60%, var(--terracota) 100%);
+      padding: 24px 40px; text-align: center;
+    }
+    .card-footer p { font-family: 'Cormorant Garamond', serif; font-size: 16px; font-style: italic; color: var(--brown); }
+    .card-footer span { display: block; font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--terracota-dark); margin-top: 4px; }
+
+    @media (max-width: 480px) {
+      .card-header { padding: 36px 24px 28px; }
+      .card-header h1 { font-size: 28px; }
+      .card-body { padding: 28px 20px; }
+      .scale-btn { width: 44px; height: 44px; font-size: 14px; }
+      .card-footer { padding: 20px 24px; }
+      .highlights { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="quiz-wrapper">
+  <div class="card">
+
+    <!-- HEADER -->
+    <div class="card-header">
+      <div class="lh-badge">LH</div>
+      <p class="eyebrow">Lina Hernández · MCC · ICF</p>
+      <h1>El Súper Poder del<br><em>ADN Femenino</em></h1>
+      <p class="subtitle">Microdiagnóstico</p>
+      <div class="divider"></div>
+    </div>
+
+    <!-- SCREEN 1: BIENVENIDA -->
+    <div class="screen active" id="screen-welcome">
+      <div class="card-body">
+        <p class="welcome-text">Gracias por confiar. Este es un lugar seguro y completamente confidencial, y me alegra mucho acompañarte en este proceso.</p>
+        <p class="welcome-text">De mí puedes esperar honestidad, una invitación constante a desafiarte y a crecer — y toda la presencia que este camino merece.</p>
+        <p class="welcome-text">Observarse no es fácil. Pero cuando lo hacemos acompañadas de alguien que nos mira con profesionalismo y con amor, sabemos que el proceso está mucho más cuidado.</p>
+        <p class="welcome-text">Este diagnóstico es el primer paso. <strong>Responde con lo primero que sientas</strong> — no hay respuestas correctas ni incorrectas. Solo las tuyas.</p>
+
+        <div class="how-to">
+          <p>Cada pregunta tiene una escala del <strong>1 al 5</strong>. Marca el número que mejor describe cómo te sientes hoy — no cómo quisieras ser, sino cómo realmente estás.</p>
+          <div class="scale">
+            <span class="scale-label">Poco</span>
+            <div class="scale-dots">
+              <div class="scale-dot" style="opacity:0.2">1</div>
+              <div class="scale-dot" style="opacity:0.4">2</div>
+              <div class="scale-dot" style="opacity:0.6">3</div>
+              <div class="scale-dot" style="opacity:0.8">4</div>
+              <div class="scale-dot" style="opacity:1">5</div>
+            </div>
+            <span class="scale-label">Mucho</span>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuiz()">Comenzar diagnóstico →</button>
+      </div>
+    </div>
+
+    <!-- SCREEN 2: PREGUNTAS -->
+    <div class="screen" id="screen-quiz">
+      <div class="card-body">
+        <p class="progress-label" id="progress-label">Pregunta 1 de 10</p>
+        <div class="progress-bar-wrap">
+          <div class="progress-bar-fill" id="progress-bar" style="width:10%"></div>
+        </div>
+
+        <p class="question-area-tag" id="q-area"></p>
+        <p class="question-text" id="q-text"></p>
+
+        <div class="scale-options" id="scale-options">
+          <button class="scale-btn" onclick="selectAnswer(1)">1</button>
+          <button class="scale-btn" onclick="selectAnswer(2)">2</button>
+          <button class="scale-btn" onclick="selectAnswer(3)">3</button>
+          <button class="scale-btn" onclick="selectAnswer(4)">4</button>
+          <button class="scale-btn" onclick="selectAnswer(5)">5</button>
+        </div>
+
+        <div class="scale-hints">
+          <span class="scale-hint">Casi nunca / muy poco</span>
+          <span class="scale-hint">Siempre / mucho</span>
+        </div>
+
+        <div class="nav-btns">
+          <button class="btn btn-back" id="btn-back" onclick="prevQuestion()" style="display:none">←</button>
+          <button class="btn btn-primary" id="btn-next" onclick="nextQuestion()" disabled>Siguiente →</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- SCREEN 3: RESULTADO -->
+    <div class="screen" id="screen-result">
+      <div class="card-body">
+
+        <div class="result-profile-badge">
+          <div class="profile-circle" id="result-letter">A</div>
+          <p class="profile-label" id="result-profile-label">Perfil A</p>
+          <p class="profile-name" id="result-name">Estás despertando</p>
+          <p class="result-score" id="result-score">Puntaje: 0 / 50</p>
+        </div>
+
+        <div class="result-description" id="result-description"></div>
+
+        <!-- DESGLOSE POR ÁREA -->
+        <div class="areas-section">
+          <p class="areas-title">Tu mapa por áreas</p>
+          <div id="areas-breakdown"></div>
+        </div>
+
+        <!-- HIGHLIGHTS -->
+        <div class="highlights">
+          <div class="highlight-card strength">
+            <div class="highlight-icon">✨</div>
+            <p class="highlight-label">Tu fortaleza</p>
+            <p class="highlight-value" id="highlight-strength">—</p>
+          </div>
+          <div class="highlight-card growth">
+            <div class="highlight-icon">🌱</div>
+            <p class="highlight-label">Mayor oportunidad</p>
+            <p class="highlight-value" id="highlight-growth">—</p>
+          </div>
+        </div>
+
+        <!-- RECOMENDACIONES -->
+        <p class="recommendations-title">Para tu proceso recomendamos explorar</p>
+        <div id="result-recommendations"></div>
+
+        <!-- PREPARACIÓN -->
+        <div class="prep-section">
+          <p class="prep-title">Antes de nuestro primer encuentro</p>
+          <p class="prep-text">Para llegar bien preparada a nuestra primera sesión, te invito a que hagas una lista personal con:</p>
+          <div class="prep-item">
+            <div class="prep-num">1</div>
+            <p class="prep-item-text">Lo que más te pesa hoy y quieres soltar</p>
+          </div>
+          <div class="prep-item">
+            <div class="prep-num">2</div>
+            <p class="prep-item-text">Lo que quieres lograr o cambiar en los próximos meses</p>
+          </div>
+          <div class="prep-item">
+            <div class="prep-num">3</div>
+            <p class="prep-item-text">Preguntas que te haces sobre ti misma que todavía no tienen respuesta</p>
+          </div>
+          <div class="prep-item">
+            <div class="prep-num">4</div>
+            <p class="prep-item-text">Lo que esperas de este proceso</p>
+          </div>
+          <p class="prep-text" style="margin-top:12px;margin-bottom:0;">Guarda esa lista y tráela a nuestro primer encuentro. Ese papel va a ser nuestro punto de partida.</p>
+        </div>
+
+        <!-- CTA -->
+        <div class="cta-section">
+          <p id="result-cta-text"></p>
+          <a class="btn-whatsapp" id="whatsapp-btn" href="#" target="_blank">
+            <svg class="wa-icon" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+            </svg>
+            Quiero hablar con Lina
+          </a>
+          <span class="restart-link" onclick="restartQuiz()">Volver a responder</span>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <div class="card-footer">
+      <p>Lina Hernández</p>
+      <span>Master Coach Internacional · MCC · ICF</span>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  const questions = [
+    { area: "Área 1 — Autoconocimiento", areaKey: "autoconocimiento", text: "Cuando algo no te sale como esperabas, ¿qué tan claro tienes por qué ocurrió?" },
+    { area: "Área 1 — Autoconocimiento", areaKey: "autoconocimiento", text: "¿Qué tan consciente eres de los patrones que se repiten en tu vida — situaciones, reacciones o emociones que aparecen una y otra vez?" },
+    { area: "Área 2 — Toma de decisiones", areaKey: "decisiones", text: "Cuando tienes que tomar una decisión importante, ¿con qué frecuencia la aplazas más de lo que deberías?" },
+    { area: "Área 2 — Toma de decisiones", areaKey: "decisiones", text: "Cuando tomas una decisión, ¿sabes desde dónde la estás tomando — desde el miedo, desde la lógica, desde tus valores?" },
+    { area: "Área 3 — Seguridad y confianza", areaKey: "seguridad", text: "¿Qué tan segura te sientes de ti misma en situaciones nuevas o desafiantes?" },
+    { area: "Área 3 — Seguridad y confianza", areaKey: "seguridad", text: "¿Con qué frecuencia te arriesgas a hacer algo diferente aunque no tengas garantía del resultado?" },
+    { area: "Área 4 — Patrones heredados", areaKey: "patrones", text: "¿Alguna vez sientes que reaccionas de una forma que no quieres, pero no puedes evitarlo? Como si algo más grande que tú tomara el control." },
+    { area: "Área 4 — Patrones heredados", areaKey: "patrones", text: "¿Qué tanto crees que tu historia familiar influye en cómo te comportas, decides o te relacionas hoy?" },
+    { area: "Área 5 — Visión de sí misma", areaKey: "vision", text: "¿Qué tan clara es la imagen que tienes de la mujer que quieres ser en los próximos dos años?" },
+    { area: "Área 5 — Visión de sí misma", areaKey: "vision", text: "¿Qué tan alineada está tu vida actual con lo que realmente quieres para ti?" }
+  ];
+
+  const areaNames = {
+    autoconocimiento: "Autoconocimiento",
+    decisiones: "Toma de decisiones",
+    seguridad: "Seguridad y confianza",
+    patrones: "Patrones heredados",
+    vision: "Visión de sí misma"
+  };
+
+  const areaKeys = ["autoconocimiento", "decisiones", "seguridad", "patrones", "vision"];
+
+  const profiles = {
+    A: {
+      letter: "A",
+      label: "Perfil A · 10 – 23 puntos",
+      name: "Estás despertando",
+      description: "Sientes que algo no está bien pero todavía no tienes del todo claro qué es ni de dónde viene. Hay una inquietud genuina en ti — y eso ya es un paso enorme. Muchas mujeres nunca llegan ni a preguntarse. Tú ya lo estás haciendo.",
+      recommendations: [
+        "Explorar el origen de los patrones que más te pesan",
+        "Conectar tu historia familiar con tu presente",
+        "Trabajar con las anclas emocionales de tu niña interior",
+        "Construir una imagen nueva y más poderosa de ti misma",
+        "Definir los primeros pasos concretos de tu transformación"
+      ],
+      cta: "Ese despertar que sientes tiene un nombre — y juntas podemos encontrarlo. El primer paso es una conversación.",
+      waMsg: "Hola Lina, hice el microdiagnóstico ADN Femenino y obtuve el Perfil A (Estás despertando). Me gustaría saber más sobre el proceso contigo."
+    },
+    B: {
+      letter: "B",
+      label: "Perfil B · 24 – 37 puntos",
+      name: "Estás lista",
+      description: "Ya tienes conciencia de quién eres y de algunos de tus patrones, pero algo te frena antes de actuar. Sabes más de lo que usas. El conocimiento está — lo que viene ahora es convertirlo en movimiento real. Eso es exactamente lo que vamos a hacer juntas.",
+      recommendations: [
+        "Mapear las brechas entre lo que sabes y lo que haces",
+        "Trabajar las raíces emocionales de la procrastinación",
+        "Aprender a decidir desde la seguridad, no desde el miedo",
+        "Activar la confianza en ti misma desde adentro",
+        "Alinear tus acciones con lo que realmente quieres"
+      ],
+      cta: "Sabes que estás lista — por eso llegaste hasta acá. El siguiente paso es que hablemos y veamos cómo activar ese movimiento.",
+      waMsg: "Hola Lina, hice el microdiagnóstico ADN Femenino y obtuve el Perfil B (Estás lista). Me gustaría conversar sobre el proceso contigo."
+    },
+    C: {
+      letter: "C",
+      label: "Perfil C · 38 – 50 puntos",
+      name: "Estás en el umbral",
+      description: "Ya trabajaste en ti misma, te conoces bien y tienes claridad. Lo que necesitas ahora es ir más profundo — a capas que el trabajo anterior no alcanzó. Estás lista para el siguiente nivel. Y lo que vas a descubrir va a trascender incluso a las generaciones que vienen después de ti.",
+      recommendations: [
+        "Explorar patrones transgeneracionales — el impacto en las 7 generaciones",
+        "Trabajar creencias profundas que limitan tu siguiente paso",
+        "Activar tu biología femenina como ventaja estratégica real",
+        "Liderarte desde la identidad — no desde el rol",
+        "Definir el legado que quieres dejar en el mundo"
+      ],
+      cta: "Estar en el umbral significa que ya lo hiciste — y que hay más. Hablemos de lo que ese siguiente nivel significa para ti.",
+      waMsg: "Hola Lina, hice el microdiagnóstico ADN Femenino y obtuve el Perfil C (Estás en el umbral). Me gustaría saber más sobre el proceso contigo."
+    }
+  };
+
+  let currentQ = 0;
+  let answers = new Array(10).fill(null);
+  const WA_NUMBER = "573147797386";
+
+  function startQuiz() {
+    showScreen('screen-quiz');
+    renderQuestion();
+  }
+
+  function showScreen(id) {
+    document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  function renderQuestion() {
+    const q = questions[currentQ];
+    document.getElementById('q-area').textContent = q.area;
+    document.getElementById('q-text').textContent = q.text;
+    document.getElementById('progress-label').textContent = `Pregunta ${currentQ + 1} de ${questions.length}`;
+    document.getElementById('progress-bar').style.width = `${((currentQ + 1) / questions.length) * 100}%`;
+
+    document.querySelectorAll('.scale-btn').forEach((btn, i) => {
+      btn.classList.toggle('selected', answers[currentQ] === i + 1);
+    });
+
+    const nextBtn = document.getElementById('btn-next');
+    const backBtn = document.getElementById('btn-back');
+    nextBtn.disabled = answers[currentQ] === null;
+    nextBtn.textContent = currentQ === questions.length - 1 ? 'Ver mi resultado →' : 'Siguiente →';
+    backBtn.style.display = currentQ === 0 ? 'none' : 'flex';
+  }
+
+  function selectAnswer(val) {
+    answers[currentQ] = val;
+    document.querySelectorAll('.scale-btn').forEach((btn, i) => {
+      btn.classList.toggle('selected', i + 1 === val);
+    });
+    document.getElementById('btn-next').disabled = false;
+  }
+
+  function nextQuestion() {
+    if (answers[currentQ] === null) return;
+    if (currentQ < questions.length - 1) { currentQ++; renderQuestion(); }
+    else showResult();
+  }
+
+  function prevQuestion() {
+    if (currentQ > 0) { currentQ--; renderQuestion(); }
+  }
+
+  function getAreaScores() {
+    const scores = {};
+    areaKeys.forEach(k => scores[k] = 0);
+    questions.forEach((q, i) => { scores[q.areaKey] += answers[i] || 0; });
+    return scores;
+  }
+
+  function showResult() {
+    const total = answers.reduce((a, b) => a + b, 0);
+    let profileKey = total <= 23 ? 'A' : total <= 37 ? 'B' : 'C';
+    const profile = profiles[profileKey];
+
+    document.getElementById('result-letter').textContent = profile.letter;
+    document.getElementById('result-profile-label').textContent = profile.label;
+    document.getElementById('result-name').textContent = profile.name;
+    document.getElementById('result-score').textContent = `Tu puntaje total: ${total} / 50`;
+    document.getElementById('result-description').textContent = profile.description;
+    document.getElementById('result-cta-text').textContent = profile.cta;
+
+    // Area breakdown
+    const areaScores = getAreaScores();
+    const breakdownEl = document.getElementById('areas-breakdown');
+    breakdownEl.innerHTML = areaKeys.map(key => {
+      const score = areaScores[key];
+      const pct = (score / 10) * 100;
+      const level = score <= 4 ? 'low' : score <= 7 ? 'mid' : 'high';
+      return `
+        <div class="area-row">
+          <div class="area-row-top">
+            <span class="area-name">${areaNames[key]}</span>
+            <span class="area-score-label">${score} / 10</span>
+          </div>
+          <div class="area-bar-bg">
+            <div class="area-bar-fill ${level}" style="width:${pct}%"></div>
+          </div>
+        </div>`;
+    }).join('');
+
+    // Highlights
+    const sortedAreas = areaKeys.slice().sort((a, b) => areaScores[b] - areaScores[a]);
+    document.getElementById('highlight-strength').textContent = areaNames[sortedAreas[0]];
+    document.getElementById('highlight-growth').textContent = areaNames[sortedAreas[sortedAreas.length - 1]];
+
+    // Recommendations
+    document.getElementById('result-recommendations').innerHTML = profile.recommendations.map(r => `
+      <div class="recommendation-item">
+        <div class="rec-dot"></div>
+        <p class="rec-text">${r}</p>
+      </div>`).join('');
+
+    // WhatsApp
+    document.getElementById('whatsapp-btn').href =
+      `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(profile.waMsg)}`;
+
+    showScreen('screen-result');
+  }
+
+  function restartQuiz() {
+    currentQ = 0;
+    answers = new Array(10).fill(null);
+    showScreen('screen-welcome');
+  }
+</script>
+
+</body>
+</html>
